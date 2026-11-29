@@ -61,3 +61,30 @@ def count():
 
     return {"count": count}, 200
 
+@app.route("/song")
+def songs():
+    items = parse_json(db.songs.find({}))
+
+    return {"songs": items}, 200
+
+@app.route("/song/<int:id>")
+def get_song_by_id(id):
+    item = parse_json(db.songs.find_one({"id": id}))
+
+    if not item:
+        return {"Message": "song with id not found"}, 404
+
+    return item, 200
+
+@app.route("/song", methods=["POST"])
+def create_song():
+    req = request.get_json()
+
+    item = db.songs.find_one(req)
+
+    if item:
+        return {"Message": f"song with id {item['id']} already present"}, 302
+    
+    id: InsertOneResult = parse_json(db.songs.insert_one(req).inserted_id)
+
+    return {"inserted id": id}
