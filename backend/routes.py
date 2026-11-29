@@ -107,3 +107,12 @@ def update_song(id):
     payload = parse_json(db.songs.find_one({"id": id}))
 
     return payload, 201
+
+@app.route("/song/<int:id>", methods=["DELETE"])
+def delete_song(id):
+    item = db.songs.delete_one({"id": id})
+
+    if item.deleted_count == 0:
+        return {"message": "song not found"}
+    
+    return {}, 204
