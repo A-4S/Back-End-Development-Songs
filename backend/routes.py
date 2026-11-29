@@ -85,6 +85,7 @@ def create_song():
     if item:
         return {"Message": f"song with id {item['id']} already present"}, 302
     
-    id: InsertOneResult = parse_json(db.songs.insert_one(req).inserted_id)
+    res: InsertOneResult = db.songs.insert_one(req)
+    id = parse_json(res.inserted_id)
 
     return {"inserted id": id}
