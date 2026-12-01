@@ -53,7 +53,7 @@ def parse_json(data):
 ######################################################################
 @app.route("/health")
 def health():
-    return {"status": "ok"}, 200
+    return {"status": "OK"}, 200
 
 @app.route("/count")
 def count():
