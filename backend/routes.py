@@ -113,6 +113,6 @@ def delete_song(id):
     item = db.songs.delete_one({"id": id})
 
     if item.deleted_count == 0:
-        return {"message": "song not found"}
+        return {"message": "song not found"}, 404
     
     return {}, 204
